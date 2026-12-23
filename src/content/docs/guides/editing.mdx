@@ -5,7 +5,23 @@ description: JPConfig — a config object that remembers its file, with dotted p
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 
-`JPConfig` wraps a parsed document and remembers the file it came from. It adds
+## Edit from the shell
+
+All eight 2.5 CLIs can preview an edit. To save the result, add `--write`.
+Both paths regenerate the document and discard comments.
+
+```bash
+jpcl set config.jp server.enabled false
+jpcl set --raw config.jp server.label "night shift"
+jpcl set --pointer config.jp '/server/host.name' '"example.org"'
+```
+
+The last command addresses one literal key named `host.name`.
+See [object pointers](/cli/#object-pointers) for escaping.
+
+## Edit through JPConfig
+
+In TypeScript, Python and Go, `JPConfig` wraps a parsed document and remembers the file it came from. It adds
 dotted-path access, section helpers, deep merging and atomic saving.
 
 ## Load, or start empty
@@ -116,7 +132,9 @@ merging into them.
 ## Save and reload
 
 `save()` writes atomically back to the file the config came from, or to a path
-you pass. `reload()` throws away in-memory changes.
+you pass. `reload()` throws away in-memory changes. Serialise concurrent
+edits externally to avoid overwriting someone else's changes. See
+[atomic writes](/guides/round-trips/#atomic-writes).
 
 <Tabs syncKey="lang">
   <TabItem label="TypeScript">

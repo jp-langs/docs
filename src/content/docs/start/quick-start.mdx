@@ -1,9 +1,12 @@
 ---
 title: Quick start
-description: Read, change and save a .jp file in TypeScript, Python or Go.
+description: Validate, inspect and edit one configuration across all eight JPCL ports.
 ---
 
 import { Tabs, TabItem, Steps } from "@astrojs/starlight/components";
+
+[Install a port](/start/installation/) and create a `data` folder.
+Use its launcher in place of `jpcl`. Work on a copy of any existing file.
 
 <Steps>
 
@@ -22,9 +25,21 @@ import { Tabs, TabItem, Steps } from "@astrojs/starlight/components";
 
    ```bash
    jpcl check data/servers.jp
+   jpcl get data/servers.jp SERVER_ID.prefix
    ```
 
-3. Load it, change it and save it:
+   The second command prints `"!"`. A missing key produces a diagnostic.
+
+3. Change the list of disabled users. In 2.5, all eight CLIs support
+   the same edit. Preview it first, then save.
+
+   ```bash
+   jpcl set data/servers.jp SERVER_ID.config.disabled_users '[9892]'
+   jpcl set -w data/servers.jp SERVER_ID.config.disabled_users '[9892]'
+   ```
+
+   To make the same change from application code, use the library for your
+   language. These three ports provide a `JPConfig` wrapper.
 
    <Tabs syncKey="lang">
      <TabItem label="TypeScript">
@@ -84,8 +99,8 @@ import { Tabs, TabItem, Steps } from "@astrojs/starlight/components";
      </TabItem>
    </Tabs>
 
-4. Look at the result. The writer is deterministic, so this is exactly what
-   every implementation produces:
+4. Check the saved value with `jpcl get data/servers.jp SERVER_ID.config.disabled_users`.
+   Expect an array containing only `9892`. A typical rewrite looks like this.
 
    ```jp title="data/servers.jp"
    [SERVER_ID]
@@ -100,6 +115,13 @@ import { Tabs, TabItem, Steps } from "@astrojs/starlight/components";
 
 Saving drops comments. See [Round trips](/guides/round-trips/) for everything
 a rewrite changes.
+
+## Other library APIs
+
+Use a [C# dictionary](/reference/csharp/), [Java JPObject](/reference/java/),
+[Lua table](/reference/lua/), [Rust Object](/reference/rust/) or
+[Zig Object](/reference/zig/) to work with the same document.
+Their reference pages cover parsing, value types and saving.
 
 ## Next
 

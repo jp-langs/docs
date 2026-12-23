@@ -5,6 +5,14 @@ description: Decode and encode errors, their fields, and duplicate-key handling.
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 
+## CLI diagnostics
+
+In 2.5, `jpcl validate --json FILE...` emits one record per input.
+Read `valid` and `file` before displaying the optional `error`.
+Use the [exit status](/cli/#exit-status) in scripts. A silent failure
+from `has` means the path is absent. An invalid document also prints
+a diagnostic. Source excerpts may include secrets.
+
 ## Decode errors point at the character
 
 A malformed document gives the file, line and column, the source line, and a
@@ -16,8 +24,8 @@ data/servers.jp:2:8: expected ':' after key 'prefix', found '"'
            ^
 ```
 
-TypeScript and Python produce byte-identical messages. Go quotes the key Go's
-way, so it reads `after key "prefix"`.
+Wording and quoting vary between implementations. Prefer structured
+fields when available.
 
 | | TypeScript | Python | Go |
 | --- | --- | --- | --- |
@@ -74,7 +82,7 @@ way, so it reads `after key "prefix"`.
 
 ## Encode errors
 
-Writing fails with an encode error for:
+Depending on the writer, encoding can fail for:
 
 - an unsupported type, unless you pass a `default` converter
 - a key that is not a string
@@ -84,7 +92,8 @@ Writing fails with an encode error for:
 ## Duplicate keys
 
 A repeated key in one object is an error by default. You can keep the first or
-the last value instead:
+the last value instead in the following libraries. INI imports in 2.5
+always reject duplicates.
 
 <Tabs syncKey="lang">
   <TabItem label="TypeScript">

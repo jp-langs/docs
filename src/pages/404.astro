@@ -1,0 +1,13 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+---
+
+<StarlightPage frontmatter={{ title: 'Page not found', template: 'splash', editUrl: false, pagefind: false }}>
+  <p>This address does not match a documentation page. Try searching for a command or choose a starting point.</p>
+  <ul>
+    <li><a href="/start/installation/">Install JPCL</a></li>
+    <li><a href="/format/syntax/">Learn the file format</a></li>
+    <li><a href="/cli/">Find a CLI command</a></li>
+    <li><a href="/guides/upgrading/">Check what changed in 2.5</a></li>
+  </ul>
+</StarlightPage>

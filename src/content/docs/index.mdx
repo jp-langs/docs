@@ -14,7 +14,7 @@ hero:
     - text: Read the format
       link: /format/syntax/
       variant: minimal
-    - text: Upgrading from 1.x
+    - text: Upgrade guide
       link: /guides/upgrading/
       variant: minimal
 ---
@@ -45,11 +45,11 @@ modules: {
     dotted to nest, or quoted when a name contains a dot.
   </Card>
   <Card title="JSON below it" icon="seti:json">
-    Inside a section it is objects and arrays, as deep as you like, in the
+    Inside a section it is objects and arrays, up to the nesting limit, in the
     shape you already know.
   </Card>
   <Card title="No ceremony" icon="pencil">
-    Unquoted keys, `~~` and `~* … *~` comments anywhere, and trailing commas
+    Unquoted keys, `~~` and `~* … *~` comments between entries, and trailing commas
     quietly ignored.
   </Card>
   <Card title="Empty is a value" icon="approve-check-circle">
@@ -58,22 +58,25 @@ modules: {
   </Card>
 </CardGrid>
 
-## Three implementations that agree
+## Choose your implementation
+
+The [quick start](/start/quick-start/) uses one file across all eight languages.
+See [installation](/start/installation/) for JPCL v2.5.0 packages and
+[the upgrade guide](/guides/upgrading/) for changes in 2.5.0.
 
 <CardGrid>
-  <LinkCard
-    title="TypeScript / JavaScript"
-    description="npm install jpcl-lang — Node 20+, Bun and Deno, with a browser-safe core."
-    href="/reference/typescript/"
-  />
-  <LinkCard
-    title="Python"
-    description="pip install jpcl — Python 3.14+, typed."
-    href="/reference/python/"
-  />
-  <LinkCard
-    title="Go"
-    description="go get github.com/jpcl-lang/jpcl/go/v2 — standard library only."
-    href="/reference/go/"
-  />
+  <LinkCard title="C#" href="/reference/csharp/" />
+  <LinkCard title="Go" href="/reference/go/" />
+  <LinkCard title="Java" href="/reference/java/" />
+  <LinkCard title="Lua" href="/reference/lua/" />
+  <LinkCard title="Python" href="/reference/python/" />
+  <LinkCard title="Rust" href="/reference/rust/" />
+  <LinkCard title="TypeScript / JavaScript" href="/reference/typescript/" />
+  <LinkCard title="Zig" href="/reference/zig/" />
 </CardGrid>
+
+## Work from the shell
+
+[Check a file or inspect a value](/cli/) before editing it.
+When exchanging data, check the [conversion matrix](/guides/conversions/)
+for integer limits and available formats.

@@ -6,10 +6,11 @@ import starlight from "@astrojs/starlight";
 
 // Static output only: Cloudflare Pages serves dist/ as plain files
 export default defineConfig({
-  site: "https://jpcl.has-a.wiki",
+  site: "https://jpcl.is-a.wiki",
   integrations: [
     starlight({
       title: "JPCL",
+      disable404Route: true,
       description: "Documentation for JPCL, the .jp configuration language: TOML's sections, JSON's nesting.",
       logo: {
         light: "./src/assets/icon-light.svg",
@@ -20,11 +21,11 @@ export default defineConfig({
         {
           icon: "github",
           label: "GitHub",
-          href: "https://github.com/jpcl-lang/jpcl",
+          href: "https://github.com/jp-langs/jpcl",
         },
       ],
       editLink: {
-        baseUrl: "https://github.com/jpcl-lang/docs/edit/main/",
+        baseUrl: "https://github.com/jp-langs/docs/edit/main/",
       },
       customCss: ["./src/styles/custom.css"],
       sidebar: [
@@ -33,7 +34,7 @@ export default defineConfig({
           items: [
             { label: "Installation", slug: "start/installation" },
             { label: "Quick start", slug: "start/quick-start" },
-            { label: "Upgrading to 2.0", slug: "guides/upgrading" },
+            { label: "Upgrading", slug: "guides/upgrading" },
           ],
         },
         {
@@ -50,6 +51,7 @@ export default defineConfig({
             { label: "Editing a config in place", slug: "guides/editing" },
             { label: "Loading a folder", slug: "guides/folders" },
             { label: "Errors", slug: "guides/errors" },
+            { label: "Conversions and portability", slug: "guides/conversions" },
             { label: "Round trips", slug: "guides/round-trips" },
             { label: "Organising your configs", slug: "guides/organising" },
           ],
@@ -61,9 +63,14 @@ export default defineConfig({
         {
           label: "API reference",
           items: [
-            { label: "TypeScript / JavaScript", slug: "reference/typescript" },
-            { label: "Python", slug: "reference/python" },
+            { label: "C#", slug: "reference/csharp" },
             { label: "Go", slug: "reference/go" },
+            { label: "Java", slug: "reference/java" },
+            { label: "Lua", slug: "reference/lua" },
+            { label: "Python", slug: "reference/python" },
+            { label: "Rust", slug: "reference/rust" },
+            { label: "TypeScript / JavaScript", slug: "reference/typescript" },
+            { label: "Zig", slug: "reference/zig" },
           ],
         },
       ],

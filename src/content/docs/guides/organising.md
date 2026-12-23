@@ -24,15 +24,14 @@ your-project/
 2. **Keep live data out of git**, and commit a template instead:
 
    ```text
-   data/*.jp
-   !data/*.example.jp
+   data/**/*.jp
+   !data/**/*.example.jp
    ```
 
 3. **Use IDs as section names.** `[1234567890]` parses to the string key
-   `"1234567890"`. Python also writes integer keys as strings, so
-   `{1234567890: {...}}` round-trips.
-4. **Write through `JPConfig`'s save** rather than by hand, so an interrupted
-   write cannot truncate a live config.
+   `"1234567890"`. Keep keys as strings in application code for portability.
+4. **Preview edits** and keep a backup. [Atomic saves](/guides/round-trips/#atomic-writes)
+   protect against partial output but cannot resolve competing writes.
 5. **Validate in CI:**
 
    ```bash
@@ -41,11 +40,11 @@ your-project/
 
 ## In CI
 
-A minimal GitHub Actions step using the Python package:
+After checkout and Python 3.14 setup, validate the tracked examples.
 
 ```yaml
 - name: Validate .jp files
   run: |
-    pip install jpcl
-    jpcl check data/*.jp
+    python -m pip install jpcl==2.5.0
+    jpcl check data/*.example.jp
 ```

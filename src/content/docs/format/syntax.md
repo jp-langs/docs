@@ -3,9 +3,10 @@ title: Syntax
 description: Sections, entries, nesting and empty values — the whole .jp format.
 ---
 
-A `.jp` file is a document of **sections**. Each section holds **entries**, and
-an entry's value can be an object or an array, nested as deep as you need. Text
-is UTF-8.
+A `.jp` file is a UTF-8 document with an object at its root. It can contain
+entries, sections or both. Empty input represents an empty object.
+Parsing does not read other files, expand environment variables or follow
+references.
 
 ## Sections
 
@@ -88,7 +89,7 @@ c: [1, 2, 3,]
 ## Nesting
 
 Below a section, values use JSON-style structure: `{…}` for objects and `[…]`
-for arrays, as deep as you like.
+for arrays. The [nesting limit](#limits) applies to both.
 
 ```jp
 [SERVER_ID]
@@ -138,10 +139,10 @@ allowed anywhere. See [Comments](/format/comments/).
 
 ## Duplicate keys
 
-A repeated key in the same object is an error by default, rather than a silent
-overwrite. Each implementation has an option to keep the first or the last
-value instead. See [Errors](/guides/errors/).
+A repeated key in the same object is an error by default. Library options
+can select first or last instead. These options do not relax INI imports. See [Errors](/guides/errors/).
 
 ## Limits
 
-Nesting is capped at 200 levels, so a hostile file cannot exhaust the stack.
+The nesting limit is 200 levels for objects and arrays. Integer ranges
+are a separate [portability constraint](/format/values/#large-integers).

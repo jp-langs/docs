@@ -7,8 +7,8 @@ description: API reference for the jpcl-lang npm package.
 npm install jpcl-lang
 ```
 
-Ships ESM with TypeScript types. Node 20+, Bun and Deno. No runtime
-dependencies.
+Ships ESM with TypeScript types. Use Node 20+ for the Node CLI.
+For browser and worker code, import the filesystem-free core.
 
 ```ts
 import * as jpcl from "jpcl-lang";
@@ -20,6 +20,7 @@ import * as jpcl from "jpcl-lang";
 | --- | --- |
 | `jpcl-lang` | Everything: text, files, folders, `JPConfig`. |
 | `jpcl-lang/core` | `loads`, `dumps`, errors and types only. No filesystem access, for browsers, workers and edge runtimes. |
+| `jpcl-lang/highlightjs` | Default export for registering the JPCL grammar with Highlight.js. |
 
 ## Text
 
@@ -95,8 +96,8 @@ Everything in `ParseOptions` except `filename`, plus:
 
 ## Big numbers
 
-JavaScript numbers lose precision past 2^53, which is where Discord snowflakes
-and other 64-bit IDs live. With `integers: "auto"`, an integer that fits safely
+JavaScript guarantees exact consecutive integers from −(2⁵³ − 1) through
+2⁵³ − 1. With `integers: "auto"`, an integer that fits safely
 is a `number` and one that does not is a `bigint`:
 
 ```ts
@@ -105,9 +106,13 @@ jpcl.loads("[s]\nsmall: 42\nid: 111111111111111111\n");
 ```
 
 - `"bigint"` returns a `bigint` for every integer.
-- `"number"` always returns a `number`, accepting precision loss.
+- In 2.5, `"number"` throws `RangeError` if conversion would round the
+  integer or produce infinity. Exactly representable values outside the
+  safe range can still be returned. Older builds can round silently.
 
-`bigint` values are written back as plain integers.
+`bigint` values are written back as plain integers. Avoid passing them
+through `Number()`. Standard `JSON.stringify` cannot serialise a bigint
+directly. Use the [CLI converters](/guides/conversions/) for files.
 
 ## `JPConfig`
 
@@ -163,7 +168,7 @@ remembered by `save()` and `reload()`.
 
 | Name | Value |
 | --- | --- |
-| `version` | The package version, e.g. `"2.0.0"`. |
+| `version` | The package version, e.g. `"2.5.0"`. |
 | `SUFFIX` | `".jp"` |
 | `ENCODING` | `"utf-8"` |
 | `MAX_DEPTH` | `200`, the nesting limit. |

@@ -1,17 +1,19 @@
 <!-- README.md -->
 
-# JPCL documentation
+# JPCL v2.5.0 documentation
 
 Source for **<https://jpcl.is-a.wiki>**, built with
 [Astro Starlight](https://starlight.astro.build).
 
-The libraries live in [`jpcl-lang/jpcl`](https://github.com/jpcl-lang/jpcl).
-The landing page lives in [`jpcl-lang/web`](https://github.com/jpcl-lang/web).
+The libraries live in [`jp-langs/jpcl`](https://github.com/jp-langs/jpcl).
+The landing page lives in [`jp-langs/web`](https://github.com/jp-langs/web).
 
 ## Develop
 
+Use Node 22.23.4 or newer for the locked Astro dependencies.
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -41,9 +43,10 @@ src/
 ├─ content/docs/          every page, as Markdown or MDX
 │  ├─ start/              installation, quick start
 │  ├─ format/             syntax, values, comments
-│  ├─ guides/             editing, folders, errors, round trips, upgrading
-│  ├─ reference/          TypeScript, Python, Go
+│  ├─ guides/             editing, folders, errors, conversions, round trips, upgrading
+│  ├─ reference/          one page per implementation
 │  └─ cli.md
+├─ pages/404.astro        missing-page shortcuts
 ├─ grammars/              .jp syntax highlighting (TextMate)
 ├─ styles/custom.css      palette and fonts from the website
 └─ assets/                the JPCL icons
@@ -53,5 +56,8 @@ The sidebar order is set in `astro.config.mjs`.
 
 ## Writing `.jp` examples
 
-Use ` ```jp ` fences. Every example should parse with the current release, and
-every implementation should agree on it.
+Use a fenced block with the language identifier `jp` for valid documents.
+Mark intentional errors as `text`. Run `npm run build` and check examples
+against the [shared fixtures](https://github.com/jp-langs/jpcl/tree/main/conformance).
+Keep version numbers consistent on the installation, CLI and upgrade pages. The Go module path and npm package name are independent
+of the GitHub organisation.

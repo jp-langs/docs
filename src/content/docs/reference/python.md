@@ -7,7 +7,8 @@ description: API reference for the jpcl package on PyPI.
 pip install jpcl
 ```
 
-Python 3.14+. Fully typed, no runtime dependencies.
+Python 3.14+. The package includes type information and depends on
+PyYAML and tomli-w. Windows also uses windows-curses.
 
 ```python
 import jpcl
@@ -17,7 +18,9 @@ import jpcl
 
 ### `loads(text, *, filename=None, duplicate_keys="error", dict_factory=None)`
 
-Parse `.jp` text into a `dict`.
+Parse `.jp` text into a `dict`. Integer values use Python's `int`, subject
+to the interpreter's digit limit. Empty entries become `None`. Use
+`"key" in data` to distinguish an empty entry from a missing key.
 
 | Argument | Meaning |
 | --- | --- |
@@ -110,6 +113,6 @@ Because they subclass the built-in errors, existing `except ValueError` and
 
 | Name | Value |
 | --- | --- |
-| `__version__` | The installed version, e.g. `"2.0.0"`. |
+| `__version__` | The installed version, e.g. `"2.5.0"`. |
 | `SUFFIX` | `".jp"` |
 | `ENCODING` | `"utf-8"` |

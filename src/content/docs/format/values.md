@@ -15,17 +15,23 @@ description: Strings, numbers, booleans, null, objects and arrays, and what each
 | Object | `{a: 1, b: 2}` |
 | Array | `[1, 2, 3]` |
 
-## What each language returns
+## Library values in 2.5
 
 | Type | TypeScript | Python | Go |
 | --- | --- | --- | --- |
 | String | `string` | `str` | `string` |
-| Integer | `number`, or `bigint` beyond 2^53 | `int` | `int64` |
+| Integer | `number`, or `bigint` outside the safe range | `int` | `int64` or `*big.Int` |
 | Float | `number` | `float` | `float64` |
 | Boolean | `boolean` | `bool` | `bool` |
 | Null | `null` | `None` | `nil` |
 | Object | plain object | `dict` | `*jpcl.Object` |
 | Array | array | `list` | `[]any` |
+
+[C#](/reference/csharp/) uses dictionaries, [Java](/reference/java/) uses
+`JPObject`, and [Lua](/reference/lua/) uses tables with an explicit
+`jpcl.null` sentinel. [Rust](/reference/rust/) and [Zig](/reference/zig/)
+use tagged values. The [type command](/cli/#jpcl-type) reports the same
+seven JPCL names regardless of the host representation.
 
 ## Unquoted values
 
@@ -76,12 +82,15 @@ price: $5
 
 ### Large integers
 
-- **Python** integers have arbitrary precision.
-- **TypeScript** parses an integer past 2^53 to a `bigint` by default, so
-  64-bit IDs such as Discord snowflakes keep every digit. See
-  [Big numbers](/reference/typescript/#big-numbers).
-- **Go** integers are `int64`. A number beyond roughly 9.2×10¹⁸ falls through to
-  `float64` and loses precision.
+For 2.5, the portable range is signed 128-bit. Rust and Zig reject
+integer overflow. Go, Java, C#, Python, Lua and TypeScript can represent
+wider integers, subject to runtime and resource limits. Use decimal text
+when the destination expects a string identifier.
+
+TypeScript's default switches to `bigint` outside ±9,007,199,254,740,991.
+See [Big numbers](/reference/typescript/#big-numbers) and the
+[conversion matrix](/guides/conversions/) before sending IDs through JSON,
+YAML or TOML. In 2.4, avoid passing wide integers through Go or Lua.
 
 ## Strings
 

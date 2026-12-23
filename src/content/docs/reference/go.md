@@ -7,11 +7,12 @@ description: API reference for github.com/jpcl-lang/jpcl/go/v2.
 go get github.com/jpcl-lang/jpcl/go/v2
 ```
 
-Standard library only. Full Go doc on
+Use Go 1.27.1 or newer. Full Go documentation is on
 [pkg.go.dev](https://pkg.go.dev/github.com/jpcl-lang/jpcl/go/v2).
 
 The package is named `jpcl`, but the path ends in `/go/v2`, so import it with
-an alias:
+an alias for clarity. The module path still uses `jpcl-lang` after the
+[repository move](https://github.com/jp-langs/jpcl).
 
 ```go
 import jpcl "github.com/jpcl-lang/jpcl/go/v2"
@@ -26,10 +27,15 @@ Documents parse into a small set of concrete types, carried as `any`:
 | Object / section | `*jpcl.Object` |
 | Array | `[]any` |
 | String | `string` |
-| Integer | `int64` |
+| Integer | `int64` or, in 2.5, `*big.Int` for wider values |
 | Float | `float64` |
 | Boolean | `bool` |
 | Null / empty | `nil` |
+
+In 2.4, values outside signed 64-bit range can lose precision. In 2.5,
+handle both integer representations in a type switch. Use `math/big`
+for wide IDs and avoid a `float64` intermediate. Go tools distributed
+with Zig enforce [Zig’s integer limits](/guides/conversions/).
 
 ### `Object`
 
@@ -114,7 +120,7 @@ opts.SortKeys = true
 text, err := jpcl.Dumps(obj, opts)
 ```
 
-The writer accepts `nil`, `bool`, `string`, every integer type, `float32`,
+The writer accepts `nil`, `bool`, `string`, integer types, `*big.Int` in 2.5, `float32`,
 `float64`, `*jpcl.Object` and `[]any`.
 
 ## `JPConfig`
@@ -175,6 +181,6 @@ if errors.As(err, &decodeErr) {
 
 | Name | Value |
 | --- | --- |
-| `Version` | Set at build time by `-ldflags`. `"0.0.0-dev"` otherwise. |
+| `Version` | Package version. Release builds can override it with `-ldflags`. |
 | `Suffix` | `".jp"` |
 | `MaxDepth` | `200`, the nesting limit. |

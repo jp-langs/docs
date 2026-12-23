@@ -1,12 +1,15 @@
 ---
 title: Installation
-description: Install the JPCL library and the jpcl command for TypeScript, Python or Go.
+description: Install the JPCL library and the jpcl command for all eight implementations.
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 
-JPCL has three implementations. They read and write exactly the same files, so
-pick the one that matches your project. None of them have runtime dependencies.
+The versioned examples below use **2.5.0**. Unpinned commands install the
+available default version. Lua runs from source. Check the
+[release list](https://github.com/jp-langs/jpcl/releases) for your port.
+[JPCL 2.5](/guides/upgrading/) adds commands that older packages do not
+recognise.
 
 <Tabs syncKey="lang">
   <TabItem label="TypeScript">
@@ -47,34 +50,84 @@ pick the one that matches your project. None of them have runtime dependencies.
     go install github.com/jpcl-lang/jpcl/go/v2/cmd/jpcl@latest
     ```
 
-    - Standard library only.
+    - Go 1.27.1 or newer.
     - The package is named `jpcl`, but the path ends in `/go/v2`, so import it
       with an alias: `jpcl "github.com/jpcl-lang/jpcl/go/v2"`.
     - Prebuilt binaries for Linux, macOS and Windows are attached to each
-      [`go/v*` release](https://github.com/jpcl-lang/jpcl/releases).
+      [`go/v*` release](https://github.com/jp-langs/jpcl/releases).
 
+  </TabItem>
+  <TabItem label="C#">
+    Use .NET 8. Add the library to your project and install the CLI separately.
+
+    ```bash
+    dotnet add package Jpcl --version 2.5.0
+    dotnet tool install --global Jpcl.Cli --version 2.5.0
+    ```
+  </TabItem>
+  <TabItem label="Java">
+    Use JDK 22 or newer. Add this dependency to your Maven project.
+
+    ```xml
+    <dependency>
+      <groupId>gay.doughmination.jpcl</groupId>
+      <artifactId>jpcl</artifactId>
+      <version>2.5.0</version>
+    </dependency>
+    ```
+
+    Download the [executable JAR](https://github.com/jp-langs/jpcl/releases/tag/java/v2.5.0)
+    and run `java -jar jpcl-2.5.0.jar --help`.
+  </TabItem>
+  <TabItem label="Rust">
+    Use a recent stable Rust toolchain. Add the crate to a project or install the binaries.
+
+    ```bash
+    cargo add jpcl@2.5.0
+    cargo install jpcl --version 2.5.0 --locked
+    ```
+  </TabItem>
+  <TabItem label="Zig">
+    Download the archive for your platform from the
+    [Zig release](https://github.com/jp-langs/jpcl/releases/tag/zig/v2.5.0).
+    It contains the native `jpcl` and separate Go tools `jpcli` and `jptui`.
+    For library use with Zig 0.16, run this in a Zig project.
+
+    ```bash
+    zig fetch --save=jpcl https://github.com/jp-langs/jpcl/releases/download/zig/v2.5.0/jpcl-zig-2.5.0.tar.gz
+    ```
+
+    Then [register the module](/reference/zig/) in your build.
+  </TabItem>
+  <TabItem label="Lua">
+    Use Lua 5.4. From a [source checkout](https://github.com/jp-langs/jpcl),
+    run the CLI directly.
+
+    ```bash
+    lua lua/jpcli --help
+    ```
+
+    See [Lua](/reference/lua/) for the module path and conversion dependencies.
   </TabItem>
 </Tabs>
 
-## Check it works
+## Check the installation
+
+Run `jpcl --version` and `jpcl --help` with the launcher for your port.
+For a local npm install use `npx jpcl`. Java uses `java -jar jpcl-2.5.0.jar`
+and Lua uses `lua lua/jpcli`. If you install several ports, check which
+executable your shell resolves with `command -v jpcl`.
+
+## Build from source
+
+Build from the [main branch](https://github.com/jp-langs/jpcl) in a separate
+checkout. For example, with Python 3.14 and uv, run from the repository root.
 
 ```bash
-jpcl --version
+cd py
+uv run jpcl --help
+uv run jpcl keys --help
 ```
 
-Every implementation prints `jpcl 2.0.0` (or newer).
-
-## Versions
-
-| Package | Name | Current |
-| --- | --- | --- |
-| npm | `jpcl-lang` | 2.0.0 |
-| PyPI | `jpcl` | 2.0.0 |
-| Go | `github.com/jpcl-lang/jpcl/go/v2` | v2.0.0 |
-
-Releases are tagged per implementation in the
-[monorepo](https://github.com/jpcl-lang/jpcl): `npm/v2.0.0`, `py/v2.0.0` and
-`go/v2.0.0`.
-
-Coming from 1.x? Comments changed in 2.0. Read
-[Upgrading to 2.0](/guides/upgrading/) first.
+For older files, read the
+[1.x migration notes](/guides/upgrading/#upgrading-from-1x).

@@ -38,10 +38,11 @@ limits: {
 ## Comments and rewriting
 
 Comments are not part of the parsed data, so **a rewrite drops them**. This is
-the main thing `dump`, `save` and `jpcl fmt -w` cannot keep. See
+true for library saves, `jpcl fmt -w` and `jpcl set -w`. Even a change
+to one key removes comments elsewhere. Preview the result without `-w`. See
 [Round trips](/guides/round-trips/).
 
 ## Before 2.0
 
 JPCL 1.2 used `$$` and `$* … *$`. In 2.0 those are plain text, and `#` has not
-been a comment marker since 1.2. See [Upgrading to 2.0](/guides/upgrading/).
+been a comment marker since 1.2. See [Upgrading from 1.x](/guides/upgrading/#upgrading-from-1x).
