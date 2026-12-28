@@ -34,6 +34,7 @@ export default defineConfig({
           items: [
             { label: "Installation", slug: "start/installation" },
             { label: "Quick start", slug: "start/quick-start" },
+            { label: "Editor setup", slug: "start/editors" },
             { label: "Upgrading", slug: "guides/upgrading" },
           ],
         },
@@ -43,6 +44,7 @@ export default defineConfig({
             { label: "Syntax", slug: "format/syntax" },
             { label: "Values", slug: "format/values" },
             { label: "Comments", slug: "format/comments" },
+            { label: "Schemas", slug: "format/schemas" },
           ],
         },
         {

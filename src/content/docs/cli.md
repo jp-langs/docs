@@ -3,7 +3,7 @@ title: The jpcl command
 description: Validate documents, inspect paths, edit values and convert files with the JPCL 2.5 CLI.
 ---
 
-This page describes **2.5.0**. On 2.4, use `check` for validation. The
+This page covers the shared **2.5.0** commands and npm **3.0.0** schema support. On 2.4, use `check` for validation. The
 `validate` alias, JSON validation reports, `has`, `keys`, `type` and
 `--pointer` require the newer CLI. See [installation](/start/installation/)
 for the right launcher. Examples use `jpcl`. You can also use `jpcli`
@@ -31,7 +31,9 @@ could be mistaken for flags.
 `jpcl validate` and `jpcl check` parse one or more UTF-8 files in order.
 The default prints an acknowledgement for each valid file. The batch
 fails if any file fails. This checks syntax and parser rules, including
-duplicate keys and nesting. It does not validate an application schema.
+duplicate keys and nesting. Starting with npm 3.0.0, documents containing
+`~schema` also run [schema validation](/format/schemas/). Other ports
+only check syntax and parser rules.
 
 ```bash
 jpcl check app.jp

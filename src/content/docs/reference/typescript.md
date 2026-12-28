@@ -60,6 +60,7 @@ Paths may be strings or `file:` URLs. Writes are atomic by default.
 
 | Option | Type | Default | Meaning |
 | --- | --- | --- | --- |
+| `resolveSchema` | `(path: string) => string` | none | Return [schema source](/format/schemas/) synchronously. File loaders resolve relative paths by default. |
 | `filename` | `string \| null` | `null` | Name used in error messages. `loads` only. |
 | `duplicateKeys` | `"error" \| "first" \| "last"` | `"error"` | What to do with a repeated key. |
 | `integers` | `"auto" \| "bigint" \| "number"` | `"auto"` | How integers are returned. See [Big numbers](#big-numbers). |
@@ -160,15 +161,16 @@ remembered by `save()` and `reload()`.
 
 | Class | Thrown when |
 | --- | --- |
-| `JPError` | Base class of both below. |
+| `JPError` | Base class of the errors below. |
 | `JPDecodeError` | A document is malformed. Has `rawMessage`, `doc`, `pos`, `line`, `col` and `filename`. |
+| `JPSchemaError` | Schema resolution, rule compilation or validation failed. |
 | `JPEncodeError` | A value cannot be serialised. |
 
 ## Constants
 
 | Name | Value |
 | --- | --- |
-| `version` | The package version, e.g. `"2.5.0"`. |
+| `version` | The package version, e.g. `"3.0.0"`. |
 | `SUFFIX` | `".jp"` |
 | `ENCODING` | `"utf-8"` |
 | `MAX_DEPTH` | `200`, the nesting limit. |

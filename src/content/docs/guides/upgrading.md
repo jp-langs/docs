@@ -3,6 +3,17 @@ title: Upgrading JPCL
 description: Migrate scripts and numeric values to JPCL 2.5, or convert legacy 1.x comments safely.
 ---
 
+## From npm 2.x to 3.0
+
+Run `npm install jpcl-lang@3`. Only the JavaScript and TypeScript port
+has this major version. Other ports can continue using 2.5.
+
+The bare key `~schema` is now reserved. Quote it as `"~schema"` to keep
+it as ordinary data. To enable validation, put the directive first and
+supply a relative schema file. Schema files cannot include a second
+directive. For `loads` and `parse`, supply a synchronous
+[resolver](/format/schemas/#load-from-javascript).
+
 ## From 2.4 to 2.5
 
 No new document syntax is required. Check the [installation guide](/start/installation/)
